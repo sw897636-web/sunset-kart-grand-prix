@@ -13,7 +13,12 @@ mkdirSync(outputDir, { recursive: true });
 cpSync(join(repoRoot, "game"), join(outputDir, "game"), { recursive: true });
 cpSync(join(repoRoot, "screenshots"), join(outputDir, "screenshots"), { recursive: true });
 
-const dossier = buildDossier(join(repoRoot, "game"), join(repoRoot, "screenshots"));
+const dossier = buildDossier(outputDir, {
+  text_max_bytes: 163840,
+  screenshots: { max: 4, max_bytes: 262144 },
+  game_max_files: 993,
+  game_max_bytes: 50331648,
+});
 writeFileSync(join(outputDir, "dossier.json"), dossier);
 
 const dossierBytes = typeof dossier === "string"
