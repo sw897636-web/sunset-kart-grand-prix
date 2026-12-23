@@ -1,7 +1,7 @@
 // Sunset Kart Grand Prix: race flow, camera, showcase scenes and the game loop.
 
 import {
-  gridPlacement, itemBoxRows, boostPads, pointAt, CHECKPOINT_INDICES
+  gridPlacement, itemBoxRows, boostPads, pointAt, shortcutPoint, CHECKPOINT_INDICES
 } from "./track-layout.js";
 import { RACER_DEFS, createKart, updateKartPhysics, resolveKartCollisions } from "./kart-physics.js";
 import { updateItemBoxes, useItem, updateProjectiles } from "./item-system.js";
@@ -107,14 +107,14 @@ function stageShowcase(name, now) {
   } else if (name === "cover") {
     race.state = "racing";
     race.clock = 74.2;
-    stageKart(milo, 313, 34, 2, 405);
-    stageKart(player, 301, -28, 2, 392);
-    stageKart(peppa, 295, 40, 2, 388);
-    stageKart(bruno, 286, -46, 2, 380);
-    stageKart(yuki, 277, 16, 2, 372);
-    stageKart(otto, 268, -20, 2, 365);
-    stageKart(luna, 259, 42, 2, 358);
-    stageKart(rex, 250, -42, 2, 350);
+    stageKart(milo, 306, 34, 2, 405);
+    stageKart(player, 292, -28, 2, 392);
+    stageKart(peppa, 279, 40, 2, 388);
+    stageKart(bruno, 266, -46, 2, 380);
+    stageKart(yuki, 253, 16, 2, 372);
+    stageKart(otto, 240, -20, 2, 365);
+    stageKart(luna, 227, 42, 2, 358);
+    stageKart(rex, 214, -42, 2, 350);
     player.heading += 0.34;
     player.drifting = true;
     player.driftCharge = 1.1;
@@ -129,22 +129,48 @@ function stageShowcase(name, now) {
         dirt: false
       });
     }
-    race.camera = { x: player.x + 150, y: player.y + 30, zoom: 0.86, viewWidth: WIDTH / 0.86, viewHeight: HEIGHT / 0.86 };
+    race.camera = { x: player.x + 130, y: player.y + 20, zoom: 0.8, viewWidth: WIDTH / 0.8, viewHeight: HEIGHT / 0.8 };
   } else if (name === "items") {
+    // Action frame at the west hairpin: the player drifts the dirt
+    // shortcut on boost while a homing bubble closes on the leader,
+    // who is already spinning once from an earlier hit.
     race.state = "racing";
-    race.clock = 38.6;
-    stageKart(bruno, 121, 36, 1, 390);
-    stageKart(player, 111, -8, 1, 398);
-    stageKart(milo, 104, -46, 1, 385);
-    stageKart(peppa, 97, 30, 1, 378);
-    stageKart(yuki, 90, -20, 1, 370);
-    stageKart(otto, 83, 44, 1, 362);
-    stageKart(luna, 76, -38, 1, 355);
-    stageKart(rex, 69, 12, 1, 348);
-    player.item = "bubble";
+    race.clock = 58.4;
+    stageKart(milo, 532, -20, 3, 120);
+    stageKart(peppa, 522, 38, 3, 388);
+    stageKart(player, 508, 0, 3, 430);
+    stageKart(bruno, 498, -44, 3, 380);
+    stageKart(yuki, 488, 24, 3, 372);
+    stageKart(otto, 478, -30, 3, 365);
+    stageKart(luna, 468, 42, 3, 358);
+    stageKart(rex, 458, -16, 3, 350);
+    const cutHere = shortcutPoint(0.45);
+    const cutAhead = shortcutPoint(0.58);
+    player.x = cutHere.x;
+    player.y = cutHere.y;
+    player.heading = Math.atan2(cutAhead.y - cutHere.y, cutAhead.x - cutHere.x) + 0.3;
+    player.drifting = true;
+    player.driftCharge = 1.2;
+    player.boostUntil = now + 2;
+    player.item = "rocket";
     player.itemReadyAt = 0;
-    race.bananas.push({ x: player.x - 120, y: player.y + 46, owner: milo, bornAt: now - 3 });
-    race.camera = { x: player.x + 170, y: player.y, zoom: 0.92, viewWidth: WIDTH / 0.92, viewHeight: HEIGHT / 0.92 };
+    for (let i = 0; i < 18; i += 1) {
+      player.smoke.push({
+        x: player.x - Math.cos(player.heading) * (28 + i * 10) + (i % 3) * 8,
+        y: player.y - Math.sin(player.heading) * (28 + i * 10) + (i % 4) * 6,
+        bornAt: now - i * 0.03,
+        dirt: true
+      });
+    }
+    milo.spinUntil = now + 1.4;
+    milo.heading += 2.2;
+    peppa.shieldUntil = now + 5;
+    race.bubbles.push({
+      x: milo.x - 90, y: milo.y - 120, heading: 1.1, speed: 520,
+      owner: player, target: milo, bornAt: now - 0.4
+    });
+    race.bananas.push({ x: bruno.x + 70, y: bruno.y + 90, owner: yuki, bornAt: now - 3 });
+    race.camera = { x: 470, y: 770, zoom: 0.74, viewWidth: WIDTH / 0.74, viewHeight: HEIGHT / 0.74 };
   } else if (name === "finish") {
     race.state = "results";
     race.clock = 92.4;

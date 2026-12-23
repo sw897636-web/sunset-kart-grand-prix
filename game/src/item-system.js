@@ -5,8 +5,8 @@ import { spinKartOnce } from "./kart-physics.js";
 export const ITEM_DEFS = {
   rocket: { label: "TURBO ROCKET", short: "TURBO", color: "#ff8500", icon: "rocket" },
   bubble: { label: "HOMING BUBBLE", short: "BUBBLE", color: "#4cc9f0", icon: "bubble" },
-  banana: { label: "BANANA PEEL", short: "BANANA", color: "#ffd60a", icon: "banana" },
-  shield: { label: "STAR SHIELD", short: "SHIELD", color: "#b517f5", icon: "shield" }
+  banana: { label: "SLICK GOO", short: "GOO", color: "#ffd60a", icon: "banana" },
+  shield: { label: "SUN AURA", short: "AURA", color: "#b517f5", icon: "shield" }
 };
 
 export function rollItem(position, fieldSize, random = Math.random) {

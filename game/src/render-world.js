@@ -374,6 +374,28 @@ export function drawDroppedItems(ctx, race, now) {
   }
 }
 
+// A wooden sign at the dirt cut so the brave line reads at a glance.
+function drawShortcutSign(ctx) {
+  const base = shortcutPoint(0.6);
+  ctx.save();
+  ctx.translate(base.x + 118, base.y - 10);
+  ctx.rotate(0.12);
+  ctx.fillStyle = "#6b4a26";
+  ctx.fillRect(-5, 6, 10, 42);
+  ctx.fillStyle = "#8a5a2b";
+  ctx.strokeStyle = "#4a2f14";
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.roundRect(-86, -30, 172, 42, 8);
+  ctx.fill();
+  ctx.stroke();
+  ctx.fillStyle = "#ffe9b8";
+  ctx.font = "900 25px 'Trebuchet MS', sans-serif";
+  ctx.textAlign = "center";
+  ctx.fillText("SHORTCUT >", 0, 0);
+  ctx.restore();
+}
+
 export function drawWorld(ctx, race, camera, now) {
   drawGrass(ctx, camera);
   drawShortcut(ctx);
@@ -382,6 +404,7 @@ export function drawWorld(ctx, race, camera, now) {
   drawStartLineAndGantry(ctx, now);
   drawGrandstand(ctx, now);
   drawTreesAndCones(ctx);
+  drawShortcutSign(ctx);
   drawDroppedItems(ctx, race, now);
   drawItemBoxes(ctx, race.itemBoxes, now);
 }

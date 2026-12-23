@@ -18,7 +18,7 @@ with any static HTTP server. No build step and no network requests.
 - Arrows / WASD: drive
 - Mouse: steer, click to use an item
 - Shift / Space: drift (hold through a corner, release for a mini-turbo)
-- E: use item (Turbo Rocket, Homing Bubble, Banana Peel, Star Shield)
+- E: use item (Turbo Rocket, Homing Bubble, Slick Goo, Sun Aura)
 - R: restart
 - Touch buttons appear on coarse-pointer devices; landscape works best
 

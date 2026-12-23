@@ -57,7 +57,7 @@ export const CHECKPOINT_INDICES = [152, 227, 302, 377, 452, 527, 592, 52];
 export const SHORTCUT = {
   fromIndex: 468,
   toIndex: 545,
-  width: 74,
+  width: 96,
   boostPadAt: 0.55
 };
 

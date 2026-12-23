@@ -15,17 +15,17 @@ function drawSmoke(ctx, kart, now) {
 
 function drawBoostFlames(ctx, kart, now) {
   if (now >= kart.boostUntil) return;
-  const flicker = 30 + Math.sin(now * 46 + kart.slot) * 11;
+  const flicker = 46 + Math.sin(now * 46 + kart.slot) * 14;
   for (const side of [-13, 13]) {
     const gradient = ctx.createLinearGradient(-30, side, -30 - flicker, side);
-    gradient.addColorStop(0, "rgba(255,240,170,0.95)");
-    gradient.addColorStop(0.45, "rgba(255,133,0,0.9)");
-    gradient.addColorStop(1, "rgba(230,57,70,0)");
+    gradient.addColorStop(0, "rgba(255,240,170,0.98)");
+    gradient.addColorStop(0.45, "rgba(255,133,0,0.95)");
+    gradient.addColorStop(1, "rgba(230,57,70,0.15)");
     ctx.fillStyle = gradient;
     ctx.beginPath();
-    ctx.moveTo(-28, side - 8);
+    ctx.moveTo(-28, side - 10);
     ctx.lineTo(-30 - flicker, side);
-    ctx.lineTo(-28, side + 8);
+    ctx.lineTo(-28, side + 10);
     ctx.closePath();
     ctx.fill();
   }
